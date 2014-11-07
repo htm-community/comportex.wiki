@@ -6,17 +6,17 @@ lein repl
 ```
 
 Now, in the REPL, let's load the demo code, referring its public vars into the current namespace:
-```
-(use 'org.nfrac.comportex.demos.directional-steps-1d)
+```clojure
+user> (use 'org.nfrac.comportex.demos.directional-steps-1d)
 ```
 
 We're now equipped to create a model:
-```
-(def model (n-region-model 2))
+```clojure
+user> (def model (n-region-model 2))
 ```
 
 You can explore the model. **You probably shouldn't print the whole thing at once.** Instead, explore it with `keys`.
-```
+```clojure
 user> (keys model)
 (:ff-deps-map :fb-deps-map :strata :inputs-map :regions-map :uuid->id)
 user> (keys (:regions-map model))
@@ -30,14 +30,14 @@ user> (keys (:layer-3 (:r0 (:regions-map model))))
 ```
 
 Use `column-state-freqs` for a summary.
-```
+```clojure
 user> (use 'org.nfrac.comportex.core)
 user> (column-state-freqs (:r0 (:regions-map model)))
 {:size 1000, :timestep 0, :active-predicted 0, :active 0, :predicted 0}
 ```
 
 Before we move on and run the model, let's examine the input.
-```
+```clojure
 user> initial-input
 [:up 0]
 user> (input-transform initial-input)
@@ -47,7 +47,7 @@ user> (input-transform (input-transform initial-input))
 ```
 
 Note that `input-transform` is nondeterministic. Let's look at sequences of transforms. To get `pprint` to work, you may need to `(use 'clojure.pprint)`.
-```
+```clojure
 user> (defn showtransforms [input n]
 	    (reduce (fn [sofar _] (conj sofar (input-transform (last sofar))))
 		        [input]
@@ -70,7 +70,7 @@ nil
 ```
 
 Now let's see these inputs' encodings.
-```
+```clojure
 user> (use 'org.nfrac.comportex.protocols)
 user> (def the-encodings (map #(apply sorted-set (encode encoder 0 %)) the-inputs))
 user> (pprint (zipmap the-inputs the-encodings))
@@ -103,7 +103,7 @@ nil
 ```
 
 Let's run the model.
-```
+```clojure
 user> (use 'org.nfrac.comportex.protocols) ; if you haven't done this already
 user> (def model-t1 (htm-step model))
 ```
@@ -111,7 +111,7 @@ user> (def model-t1 (htm-step model))
 You can probe into `model-t1`, similar to above.
 
 Let's use a similar helper function to run lots of steps at once.
-```
+```clojure
 user> (defn steps [model n]
 	    (reduce (fn [sofar _] (htm-step sofar))
 		        model
@@ -120,7 +120,7 @@ user> (def model-t2000 (steps model-t1 1999))
 ```
 
 Wait a few seconds for it to compute. And then explore.
-```
+```clojure
 user> (pprint (:prior-pred-cells (:layer-3 (:r0 (:regions-map model-t2000)))))
 #{[347 1] [188 3] [133 3] [40 3] [107 3] [311 0] [299 3] [48 1] [284 2]
   [117 2] [284 3] [237 0] [94 2] [271 1] [227 0] [163 1] [123 2]
