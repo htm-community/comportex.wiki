@@ -28,6 +28,7 @@ user> (keys (:column-field (:r0 (:regions-map model))))
 user> (keys (:layer-3 (:r0 (:regions-map model))))
 (:spec :topology :distal-sg :active-cols :burst-cols :active-cells :learn-cells :signal-cells :tp-cells :prior-active-cells :prior-learn-cells :pred-cells :prior-pred-cells :distal-exc :tp-exc)
 ```
+There are also generic functions in the protocols namespace to work with some of these values.
 
 Use `column-state-freqs` for a summary.
 ```clojure
@@ -48,14 +49,9 @@ user> (input-transform (input-transform initial-input))
 
 Note that `input-transform` is nondeterministic. Let's look at sequences of transforms. To get `pprint` to work, you may need to `(use 'clojure.pprint)`.
 ```clojure
-user> (defn showtransforms [input n]
-	    (reduce (fn [sofar _] (conj sofar (input-transform (last sofar))))
-		        [input]
-		        (range n)))
-user> (def the-inputs (showtransforms initial-input 10))
-user> 
+user> (def the-inputs (take 10 (iterate input-transform initial-input)))
 user> (pprint the-inputs)
-[[:up 0]
+([:up 0]
  [:down 1]
  [:down 0]
  [:up 0]
@@ -65,7 +61,7 @@ user> (pprint the-inputs)
  [:up 2]
  [:down 3]
  [:up 2]
- [:down 3]]
+ [:down 3])
 nil
 ```
 
@@ -113,9 +109,7 @@ You can probe into `model-t1`, similar to above.
 Let's use a similar helper function to run lots of steps at once.
 ```clojure
 user> (defn steps [model n]
-	    (reduce (fn [sofar _] (htm-step sofar))
-		        model
-		        (range n)))
+	    (nth (iterate htm-step model) n))
 user> (def model-t2000 (steps model-t1 1999))
 ```
 
@@ -145,5 +139,5 @@ user> (column-state-freqs (:r0 (:regions-map model-t2000)))
 Every active cell was predicted in the previous timestep (among others), so no columns were bursted.
 
 Hopefully this page has helped you:  
-1. Get an idea of where to start with this API  
+1. Get an idea of where to start with Comportex
 2. See how useful it is to have visualizations like comportexviz, and not just a REPL :)
