@@ -139,5 +139,5 @@ user> (column-state-freqs (:r0 (:regions-map model-t2000)))
 Every active cell was predicted in the previous timestep (among others), so no columns were bursted.
 
 Hopefully this page has helped you:  
-1. Get an idea of where to start with Comportex
+1. Get an idea of where to start with Comportex  
 2. See how useful it is to have visualizations like comportexviz, and not just a REPL :)
