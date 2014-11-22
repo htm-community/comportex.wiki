@@ -49,8 +49,8 @@ initial-input
 
 Note that `input-transform` is nondeterministic. Let's look at sequences of transforms. To get `pprint` to work, you may need to `(use 'clojure.pprint)`.
 ```clojure
-user> (def the-inputs (take 10 (iterate input-transform initial-input)))
-user> (pprint the-inputs)
+(def the-inputs (take 10 (iterate input-transform initial-input)))
+(pprint the-inputs)
 ; ([:up 0]
 ;  [:down 1]
 ;  [:down 0]
