@@ -106,7 +106,7 @@ Let's run the model.
 
 You can probe into `model-t1`, similar to above.
 
-Let's use a similar helper function to run lots of steps at once.
+Let's create a lazy sequence to represent the simulation.
 ```clojure
 (def simulation
   (iterate (fn [[model input]]
