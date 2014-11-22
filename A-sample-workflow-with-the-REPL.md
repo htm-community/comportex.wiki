@@ -121,7 +121,8 @@ Wait a few seconds for it to compute. And then explore.
 (column-state-freqs (:r0 (:regions-map model-t2000)))
 ;= {:size 500, :timestep 2000, :active-predicted 25, :active 0, :predicted 16}
 
-;= These keywords and formats may change! In fact, some already have. The point is, feel free to explore.
+;; These keywords and formats may change! In fact, some already have.
+;; The point is, feel free to explore.
 (pprint (:prior-pred-cells (:layer-3 (:r0 (:regions-map model-t2000)))))
 ; #{[347 1] [188 3] [133 3] [40 3] [107 3] [311 0] [299 3] [48 1] [284 2]
 ;   [117 2] [284 3] [237 0] [94 2] [271 1] [227 0] [163 1] [123 2]
