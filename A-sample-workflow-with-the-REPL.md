@@ -49,8 +49,8 @@ initial-input
 
 Note that `input-transform` is nondeterministic. Let's look at sequences of transforms. To get `pprint` to work, you may need to `(use 'clojure.pprint)`.
 ```clojure
-(def the-inputs (take 10 (iterate input-transform initial-input)))
-(pprint the-inputs)
+(def the-inputs (iterate input-transform initial-input-val))
+(pprint (take 10 the-inputs))
 ; ([:up 0]
 ;  [:down 1]
 ;  [:down 0]
@@ -69,8 +69,8 @@ Now let's see these inputs' encodings.
 ```clojure
 (use 'org.nfrac.comportex.protocols)
 (def the-encodings (map #(apply sorted-set (encode encoder 0 %)) the-inputs))
-(pprint (zipmap the-inputs the-encodings))
-; {[:down 3]
+(pprint (take 10 (interleave the-inputs the-encodings)))
+; ([:down 3]
 ;  #{0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 ;    26 27 28 29 150 151 152 153 154 155 156 157 158 159 160 161 162 163
 ;    164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179},
@@ -94,27 +94,34 @@ Now let's see these inputs' encodings.
 ;  [:up 0]
 ;  #{30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52
 ;    53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75
-;    76 77 78 79 80 81 82 83 84 85 86 87 88 89}}
+;    76 77 78 79 80 81 82 83 84 85 86 87 88 89})
 ;= nil
 ```
 
 Let's run the model.
 ```clojure
 (use 'org.nfrac.comportex.protocols) ; if you haven't done this already
-(def model-t1 (htm-step model))
+(def model-t1 (htm-step model initial-input-val))
 ```
 
 You can probe into `model-t1`, similar to above.
 
 Let's use a similar helper function to run lots of steps at once.
 ```clojure
-(defn steps [model n]
-    (nth (iterate htm-step model) n))
-(def model-t2000 (steps model-t1 1999))
+(def simulation
+  (iterate (fn [[model input]]
+             [(htm-step model (first input))
+              (rest input)])
+           [model the-inputs]))
+(def model-t2000 (first (nth simulation 2000)))
 ```
 
 Wait a few seconds for it to compute. And then explore.
 ```clojure
+(column-state-freqs (:r0 (:regions-map model-t2000)))
+;= {:size 500, :timestep 2000, :active-predicted 25, :active 0, :predicted 16}
+
+;= These keywords and formats may change! In fact, some already have. The point is, feel free to explore.
 (pprint (:prior-pred-cells (:layer-3 (:r0 (:regions-map model-t2000)))))
 ; #{[347 1] [188 3] [133 3] [40 3] [107 3] [311 0] [299 3] [48 1] [284 2]
 ;   [117 2] [284 3] [237 0] [94 2] [271 1] [227 0] [163 1] [123 2]
@@ -132,8 +139,6 @@ Wait a few seconds for it to compute. And then explore.
 (pprint (:burst-cols (:layer-3 (:r0 (:regions-map model-t2000)))))
 ; #{}
 ;= nil
-(column-state-freqs (:r0 (:regions-map model-t2000)))
-;= {:size 500, :timestep 2000, :active-predicted 25, :active 0, :predicted 16}
 ```
 
 Every active cell was predicted in the previous timestep (among others), so no columns were bursted.
