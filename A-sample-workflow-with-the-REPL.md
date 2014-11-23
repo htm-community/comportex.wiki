@@ -115,7 +115,7 @@ Let's create a lazy sequence to represent the simulation.
 (def model-t2000 (nth simulation 2000))
 ```
 
-Wait a few seconds for it to compute. And then explore.
+Wait a minute for it to compute. And then explore.
 ```clojure
 (column-state-freqs (:r0 (:regions-map model-t2000)))
 ;= {:size 500, :timestep 2000, :active-predicted 25, :active 0, :predicted 16}
