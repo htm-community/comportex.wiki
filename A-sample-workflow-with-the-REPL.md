@@ -109,9 +109,7 @@ You can probe into `model-t1`, similar to above.
 Let's create a lazy sequence to represent the simulation.
 ```clojure
 (def simulation
-  (reductions (fn [model input]
-                (htm-step model input))
-              model the-inputs))
+  (reductions htm-step model the-inputs))
 (def model-t2000 (nth simulation 2000))
 ```
 
