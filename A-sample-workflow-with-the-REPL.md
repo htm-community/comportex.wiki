@@ -68,7 +68,7 @@ Note that `input-transform` is nondeterministic. Let's look at sequences of tran
 Now let's see these inputs' encodings.
 ```clojure
 (use 'org.nfrac.comportex.protocols)
-(def the-encodings (map #(apply sorted-set (encode encoder 0 %)) the-inputs))
+(def the-encodings (map #(apply sorted-set (encode encoder %)) the-inputs))
 (pprint (take 10 (interleave the-inputs the-encodings)))
 ; ([:down 3]
 ;  #{0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
