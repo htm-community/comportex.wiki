@@ -5,14 +5,20 @@ As described in README.md, start a REPL:
 lein repl
 ```
 
-Now, in the REPL, let's load the demo code, referring its public vars into the current namespace:
+Now, in the REPL, let's load the demo code and a couple other namespaces that we'll use.
 ```clojure
-(use 'org.nfrac.comportex.demos.directional-steps-1d)
+(require '[org.nfrac.comportex.demos.directional-steps-1d :as demo]
+         '[org.nfrac.comportex.core :as core]
+         '[org.nfrac.comportex.protocols :as p])
+;= nil
+(use 'clojure.pprint)
+;= nil
 ```
 
 We're now equipped to create a model:
 ```clojure
-(def model (n-region-model 2))
+(def model (demo/n-region-model 2))
+;= #'user/model
 ```
 
 You can explore the model. **You probably shouldn't print the whole thing at once.** Instead, explore it with `keys`.
@@ -32,24 +38,23 @@ There are also generic functions in the protocols namespace to work with some of
 
 Use `column-state-freqs` for a summary.
 ```clojure
-(use 'org.nfrac.comportex.core)
-(column-state-freqs (:r0 (:regions-map model)))
+(core/column-state-freqs (:r0 (:regions-map model)))
 ;= {:size 1000, :timestep 0, :active-predicted 0, :active 0, :predicted 0}
 ```
 
 Before we move on and run the model, let's examine the input.
 ```clojure
-initial-input
+demo/initial-input-val
 ;= [:up 0]
-(input-transform initial-input-val)
+(demo/input-transform demo/initial-input-val)
 ;= [:up 1]
-(input-transform (input-transform initial-input-val))
+(demo/input-transform (demo/input-transform demo/initial-input-val))
 ;= [:up 0]
 ```
 
 Note that `input-transform` is nondeterministic. Let's look at sequences of transforms. To get `pprint` to work, you may need to `(use 'clojure.pprint)`.
 ```clojure
-(def the-inputs (iterate input-transform initial-input-val))
+(def the-inputs (iterate demo/input-transform demo/initial-input-val))
 (pprint (take 10 the-inputs))
 ; ([:up 0]
 ;  [:down 1]
@@ -68,7 +73,7 @@ Note that `input-transform` is nondeterministic. Let's look at sequences of tran
 Now let's see these inputs' encodings.
 ```clojure
 (use 'org.nfrac.comportex.protocols)
-(def the-encodings (map #(apply sorted-set (encode encoder %)) the-inputs))
+(def the-encodings (map #(apply sorted-set (p/encode demo/encoder %)) the-inputs))
 (pprint (take 10 (interleave the-inputs the-encodings)))
 ; ([:down 3]
 ;  #{0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
@@ -100,8 +105,8 @@ Now let's see these inputs' encodings.
 
 Let's run the model.
 ```clojure
-(use 'org.nfrac.comportex.protocols) ; if you haven't done this already
-(def model-t1 (htm-step model initial-input-val))
+(def model-t1 (p/htm-step model demo/initial-input-val))
+;= #'user/model-t1
 ```
 
 You can probe into `model-t1`, similar to above.
@@ -109,13 +114,13 @@ You can probe into `model-t1`, similar to above.
 Let's create a lazy sequence to represent the simulation.
 ```clojure
 (def simulation
-  (reductions htm-step model the-inputs))
+  (reductions p/htm-step model the-inputs))
 (def model-t2000 (nth simulation 2000))
 ```
 
 Wait a minute for it to compute. And then explore.
 ```clojure
-(column-state-freqs (:r0 (:regions-map model-t2000)))
+(core/column-state-freqs (:r0 (:regions-map model-t2000)))
 ;= {:size 500, :timestep 2000, :active-predicted 25, :active 0, :predicted 16}
 
 ;; These keywords and formats may change! In fact, some already have.
