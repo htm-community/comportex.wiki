@@ -52,9 +52,10 @@ demo/initial-input-val
 ;= [:up 0]
 ```
 
-Note that `input-transform` is nondeterministic. Let's look at sequences of transforms. To get `pprint` to work, you may need to `(use 'clojure.pprint)`.
+Note that `input-transform` is nondeterministic. Let's look at sequences of transforms.
 ```clojure
 (def the-inputs (iterate demo/input-transform demo/initial-input-val))
+#'user/the-inputs
 (pprint (take 10 the-inputs))
 ; ([:up 0]
 ;  [:down 1]
@@ -72,8 +73,8 @@ Note that `input-transform` is nondeterministic. Let's look at sequences of tran
 
 Now let's see these inputs' encodings.
 ```clojure
-(use 'org.nfrac.comportex.protocols)
 (def the-encodings (map #(apply sorted-set (p/encode demo/encoder %)) the-inputs))
+;= #'user/the-encodings
 (pprint (take 10 (interleave the-inputs the-encodings)))
 ; ([:down 3]
 ;  #{0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
@@ -116,6 +117,7 @@ Let's create a lazy sequence to represent the simulation.
 (def simulation
   (reductions p/htm-step model the-inputs))
 (def model-t2000 (nth simulation 2000))
+;= #'user/model-t2000
 ```
 
 Wait a minute for it to compute. And then explore.
