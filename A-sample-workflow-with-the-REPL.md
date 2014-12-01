@@ -21,19 +21,242 @@ We're now equipped to create a model:
 ;= #'user/model
 ```
 
-You can explore the model. **You probably shouldn't print the whole thing at once.** Instead, explore it with `keys`.
+You can explore the model.
+
 ```clojure
-(keys model)
-;= (:ff-deps-map :fb-deps-map :strata :inputs-map :regions-map :uuid->id)
-(keys (:regions-map model))
-;= (:r0 :r1)
-(keys (:r0 (:regions-map model)))
-;= (:column-field :layer-3 :uuid :step-counter)
-(keys (:column-field (:r0 (:regions-map model))))
-;= (:spec :ff-sg :topology :input-topology :overlaps :sig-overlaps :prox-exc :inh-radius :boosts :active-duty-cycles :overlap-duty-cycles)
-(keys (:layer-3 (:r0 (:regions-map model))))
-;= (:spec :topology :distal-sg :active-cols :burst-cols :active-cells :learn-cells :signal-cells :tp-cells :prior-active-cells :prior-learn-cells :pred-cells :prior-pred-cells :distal-exc :tp-exc)
+(pprint model)
+;{:ff-deps-map {:r1 [:r0], :r0 [:input]},
+; :fb-deps-map {:input (:r0), :r0 (:r1)},
+; :strata [#{:input} #{:r0} #{:r1}],
+; :inputs-map
+; {:input
+;  {:encoder
+;   #<encoders$encat$reify__12441 org.nfrac.comportex.encoders$encat$reify__12441@74491af2>,
+;   :motor-encoder nil,
+;   :value nil}},
+; :regions-map
+; {:r0
+;  {:layer-3
+;   {:spec
+;    {:boost-overlap-duty-ratio 0.001,
+;     :ff-perm-connected 0.2,
+;     :ff-perm-init 0.16,
+;     :distal-punish? true,
+;     :global-inhibition? false,
+;     :seg-new-synapse-count 12,
+;     :max-segments 5,
+;     :distal-perm-dec 0.01,
+;     :boost-active-duty-ratio 0.001,
+;     :lateral-synapses? true,
+;     :distal-perm-connected 0.2,
+;     :seg-learn-threshold 7,
+;     :seg-stimulus-threshold 9,
+;     :column-dimensions [500],
+;     :distal-vs-proximal-weight 0,
+;     :ff-init-frac 0.3,
+;     :distal-perm-inc 0.05,
+;     :seg-max-synapse-count 18,
+;     :distal-topdown-dimensions [500 4],
+;     :use-feedback? false,
+;     :ff-grow-and-die? false,
+;     :distal-motor-dimensions [0],
+;     :max-boost 2.0,
+;     :ff-potential-radius 0.2,
+;     :ff-perm-inc 0.05,
+;     :activation-level 0.04,
+;     :ff-perm-dec 0.01,
+;     :input-dimensions [300],
+;     :depth 4,
+;     :inhibition-base-distance 1,
+;     :ff-grow-up-to-count 15,
+;     :duty-cycle-period 100000,
+;     :ff-max-synapse-count 1000,
+;     :spontaneous-activation? false,
+;     :distal-perm-init 0.16,
+;     :ff-stimulus-threshold 3},
+;    :topology {:size 500},
+;    :input-topology {:size 300},
+;    :inh-radius 37,
+;    :proximal-sg
+;    {:syns-by-target
+;     [{60 0.21603871114087772,
+;       1 0.1507332955182753,
+;       54 0.1891110117047839,
+;       ...}
+;      {7 0.14529852962136158,
+;       59 0.1538485446249722,
+;       55 0.14189596022338027,
+;       ...}
+;      {59 0.17414824279631094,
+;       58 0.20180183899419046,
+;       27 0.1041060035677364,
+;       ...}
+;      ...],
+;     :targets-by-source
+;     [#{7 27 39 ...} #{59 24 99 ...} #{48 93 47 ...} ...],
+;     :pcon 0.2,
+;     :max-syns 1000,
+;     :cull-zeros? false},
+;    :distal-sg
+;    {:raw-sg
+;     {:syns-by-target [{} {} {} ...],
+;      :targets-by-source [#{} #{} #{} ...],
+;      :pcon 0.2,
+;      :max-syns 18,
+;      :cull-zeros? true},
+;     :depth nil,
+;     :max-segs 5,
+;     :src->i
+;     #<core$partial$fn__4228 clojure.core$partial$fn__4228@789e26d8>,
+;     :i->src
+;     #<core$partial$fn__4228 clojure.core$partial$fn__4228@44bc3db3>,
+;     :tgt->i
+;     #<core$partial$fn__4230 clojure.core$partial$fn__4230@3e075f29>,
+;     :i->tgt
+;     #<core$partial$fn__4230 clojure.core$partial$fn__4230@372616d7>},
+;    :state
+;    {:ff-bits nil,
+;     :signal-ff-bits nil,
+;     :overlaps nil,
+;     :proximal-exc nil,
+;     :proximal-sig-exc nil,
+;     :active-cols #{},
+;     :burst-cols nil,
+;     :active-cells #{},
+;     :signal-cells nil,
+;     :learn-cells #{}},
+;    :prior-state
+;    {:ff-bits nil,
+;     :signal-ff-bits nil,
+;     :overlaps nil,
+;     :proximal-exc nil,
+;     :proximal-sig-exc nil,
+;     :active-cols #{},
+;     :burst-cols nil,
+;     :active-cells #{},
+;     :signal-cells nil,
+;     :learn-cells #{}},
+;    :pred-state {:distal-exc {}, :pred-cells #{}},
+;    :prior-pred-state {:distal-exc {}, :pred-cells #{}},
+;    :boosts [1.0 1.0 1.0 ...],
+;    :active-duty-cycles [0.0 0.0 0.0 ...],
+;    :overlap-duty-cycles [0.0 0.0 0.0 ...]},
+;   :uuid #uuid "52056c66-e42a-4533-afac-2f0e98b692ab",
+;   :step-counter 0},
+;  :r1
+;  {:layer-3
+;   {:spec
+;    {:boost-overlap-duty-ratio 0.001,
+;     :ff-perm-connected 0.2,
+;     :ff-perm-init 0.16,
+;     :distal-punish? true,
+;     :global-inhibition? false,
+;     :seg-new-synapse-count 12,
+;     :max-segments 5,
+;     :distal-perm-dec 0.01,
+;     :boost-active-duty-ratio 0.001,
+;     :lateral-synapses? true,
+;     :distal-perm-connected 0.2,
+;     :seg-learn-threshold 7,
+;     :seg-stimulus-threshold 9,
+;     :column-dimensions [500],
+;     :distal-vs-proximal-weight 0,
+;     :ff-init-frac 0.3,
+;     :distal-perm-inc 0.05,
+;     :seg-max-synapse-count 18,
+;     :distal-topdown-dimensions [0],
+;     :use-feedback? false,
+;     :ff-grow-and-die? false,
+;     :distal-motor-dimensions [0],
+;     :max-boost 2.0,
+;     :ff-potential-radius 0.2,
+;     :ff-perm-inc 0.05,
+;     :activation-level 0.04,
+;     :ff-perm-dec 0.01,
+;     :input-dimensions [500 4],
+;     :depth 4,
+;     :inhibition-base-distance 1,
+;     :ff-grow-up-to-count 15,
+;     :duty-cycle-period 100000,
+;     :ff-max-synapse-count 1000,
+;     :spontaneous-activation? false,
+;     :distal-perm-init 0.16,
+;     :ff-stimulus-threshold 3},
+;    :topology {:size 500},
+;    :input-topology {:width 500, :height 4},
+;    :inh-radius 44,
+;    :proximal-sg
+;    {:syns-by-target
+;     [{74 0.14490995463998965,
+;       273 0.2318342722866167,
+;       233 0.22922172568091106,
+;       ...}
+;      {275 0.19968994305455995,
+;       287 0.11620547925796301,
+;       70 0.14500962166411327,
+;       ...}
+;      {0 0.11354725053599148,
+;       275 0.18747372848461014,
+;       65 0.18325076504798776,
+;       ...}
+;      ...],
+;     :targets-by-source
+;     [#{7 69 48 ...} #{85 39 4 ...} #{0 86 24 ...} ...],
+;     :pcon 0.2,
+;     :max-syns 1000,
+;     :cull-zeros? false},
+;    :distal-sg
+;    {:raw-sg
+;     {:syns-by-target [{} {} {} ...],
+;      :targets-by-source [#{} #{} #{} ...],
+;      :pcon 0.2,
+;      :max-syns 18,
+;      :cull-zeros? true},
+;     :depth nil,
+;     :max-segs 5,
+;     :src->i
+;     #<core$partial$fn__4228 clojure.core$partial$fn__4228@1252f425>,
+;     :i->src
+;     #<core$partial$fn__4228 clojure.core$partial$fn__4228@69f5630d>,
+;     :tgt->i
+;     #<core$partial$fn__4230 clojure.core$partial$fn__4230@6d0f970d>,
+;     :i->tgt
+;     #<core$partial$fn__4230 clojure.core$partial$fn__4230@6a18b4d5>},
+;    :state
+;    {:ff-bits nil,
+;     :signal-ff-bits nil,
+;     :overlaps nil,
+;     :proximal-exc nil,
+;     :proximal-sig-exc nil,
+;     :active-cols #{},
+;     :burst-cols nil,
+;     :active-cells #{},
+;     :signal-cells nil,
+;     :learn-cells #{}},
+;    :prior-state
+;    {:ff-bits nil,
+;     :signal-ff-bits nil,
+;     :overlaps nil,
+;     :proximal-exc nil,
+;     :proximal-sig-exc nil,
+;     :active-cols #{},
+;     :burst-cols nil,
+;     :active-cells #{},
+;     :signal-cells nil,
+;     :learn-cells #{}},
+;    :pred-state {:distal-exc {}, :pred-cells #{}},
+;    :prior-pred-state {:distal-exc {}, :pred-cells #{}},
+;    :boosts [1.0 1.0 1.0 ...],
+;    :active-duty-cycles [0.0 0.0 0.0 ...],
+;    :overlap-duty-cycles [0.0 0.0 0.0 ...]},
+;   :uuid #uuid "19f3ba60-2226-4dd3-886b-5b84fcc5d8b3",
+;   :step-counter 0}},
+; :uuid->id
+; {#uuid "19f3ba60-2226-4dd3-886b-5b84fcc5d8b3" :r1,
+;  #uuid "52056c66-e42a-4533-afac-2f0e98b692ab" :r0}}
+;= nil
 ```
+
 There are also generic functions in the protocols namespace to work with some of these values.
 
 Use `column-state-freqs` for a summary.
